@@ -26,5 +26,5 @@ The Repository has an example of the files in the folder `maps`.
 
 TauDem generates some virtual links to keep a binary treep structure. we remove those links form the *network.shp* using the following code 
 
-- [ ] codes/remove_virtual_links.py
-- [ ] notebooks/remove_virtual_links.ipynb
+- [x] codes/remove_virtual_links.py
+- [x] notebooks/remove_virtual_links.ipynb
