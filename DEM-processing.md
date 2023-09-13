@@ -28,3 +28,7 @@ TauDem generates some virtual links to keep a binary treep structure. we remove 
 
 - [x] codes/remove_virtual_links.py
 - [x] notebooks/remove_virtual_links.ipynb
+
+Both codes rely on the function `binary2multiple_parents` that can be found at `codes/network_functions.py`. The main parameter to the function is a network 
+obtained with TauDEM. The user can also specify the maximum number of parents expected. This number is usually low (~4), however, for some networks it can increase. 
+Its default value is set to 10. 
