@@ -6,7 +6,7 @@ After processing the net, we extracted the **rvr** and **prm** files required fo
 relates forcings grids to the hillslopes. The rvr and prm are obtained through the following codes:
 
 - [x] codes/hlm_net2rvr.py 
-- [ ] codes/hlm_net2prm.py 
+- [x] codes/hlm_net2prm.py (see the notebook `hlm_extract_files.ipynb`) 
 
 The **lut** files are processed using the following codes:
 
