@@ -23,10 +23,23 @@ Examples of the usage of the rvr, prm, and USGS link scripts can be found at:
 
 ## Extract the lookup tables (lut) 
 
-Lookup tables link forcings (like rainfall and et) to the hillslopes with a many to one approach where multiple focring cells contribute to a single hillslope. We compute the contribution by weigthing with the intersected area between the forcing cells and the hillslopes. The **lut** files are processed using the following codes:
+Lookup tables link forcings (like rainfall and et) to the hillslopes with a many to one approach where multiple focring cells contribute to a single hillslope. We compute the contribution by weigthing with the intersected area between the forcing cells and the hillslopes. To perform this operation we used the following steps:
 
-- [ ] codes/hlm_get_luts.py
+1. Get an image of the forcing that will be used (MRMS ins this case).
+2. Make an slice of the image that covers all the area of interest (I did this step on Qgis). 
+3. Run `codes/luts_step1_get_ranks.py` using as arguments the original image and the sliced one (this step uses `codes/raster_functions.py`)
+4. In Qgis or using gald_polygonize convert the ranks matrix to vector (.shp).
+5. Run `codes/luts_step2_ranks2luts.py` using as arguments the hillslopes created by `codes/process_dem.sh` and the rnaks vector. 
 
+The last step will produce a **npz** file indicating the cells that belong to each hillslope and the percentage of area shaed by each. The npz file is used to create the binary files for the model using the following code 
+
+- [ ] codes/luts_step3_forcing2bin.py
+
+The testbed and examples of its use can be found in the following notebook file:
+
+- [ ] notebooks/hlm_luts.ipynb
+
+Note: I worked steps 1 through 4 in a local computer since IDAS does not count with GDAL.
 
 ## Testing HLM
 
