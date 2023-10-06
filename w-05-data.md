@@ -25,3 +25,30 @@ The subforlder contains data in plain text format (.txt, .cvs, or .json) and als
 - **links_ifis.gz**: Table with all the properties of the final links of the project, this is the preferred file to perform operations such as extracting rvr files or subwatersheds (pandas parquet).
 - **usgs_links_upstream.json**: Contains the list of links upstream of each link that belongs to a usgs gauge. 
 - **usgs_temporal_linked_w_trimmed.csv**: Has the link between the USGS gauges and the network links corrected. 
+
+## ifis_config
+
+Contains the files required to run the HLM model for Iowa. 
+- **ifis_iowa.rvr**: File indicating the network topology.
+- **ifis_iowa.prm**: File indicating the hillslope parameters.
+- **ifis_iowa.sav**: Indicates the links at which the model must save its outputs.
+ 
+The folder also contains the following subfolders required for the model execution:
+
+### initial
+
+Contains .uini files for different model configurations
+
+### projects
+
+It has a folder for each project (run of HLM with certain configuration). It also contains the base global and run files:
+- **base.gbl**: Base global used to create different globals.
+- **base.sh**: Base runfile used to create a runfile for a given project.
+
+Each project folder will have the following subfolders:
+- **runfiles**: Folder with runfiles.
+- **globals**: Folder with the globals configuring the model run. 
+- **snapshots**: Folder with snapshots of the project. 
+- **out**: Folder with the model results (.dat or .h5).
+
+
