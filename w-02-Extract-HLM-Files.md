@@ -23,15 +23,14 @@ Examples of the usage of the rvr, prm, and USGS link scripts can be found at:
 
 ## Extract the lookup tables (lut) 
 
-Lookup tables link forcings (like rainfall and et) to the hillslopes with a many to one approach where multiple focring cells contribute to a single hillslope. We compute the contribution by weigthing with the intersected area between the forcing cells and the hillslopes. To perform this operation we used the following steps:
+Lookup tables link forcings (like rainfall and et) to the hillslopes with a many-to-one approach where multiple forcing cells contribute to a single hillslope. We compute the contribution by weighting with the intersected area between the forcing cells and the hillslopes. To perform this operation we used the following steps:
 
-1. Get an image of the forcing that will be used (MRMS ins this case).
-2. Make an slice of the image that covers all the area of interest (I did this step on Qgis). 
-3. Run `codes/luts_step1_get_ranks.py` using as arguments the original image and the sliced one (this step uses `codes/raster_functions.py`)
-4. In Qgis or using gald_polygonize convert the ranks matrix to vector (.shp).
-5. Run `codes/luts_step2_ranks2luts.py` using as arguments the hillslopes created by `codes/process_dem.sh` and the rnaks vector. 
+1. Get an image of the forcing that will be used (MRMS in this case).
+3. Run `codes/luts_step1_get_ranks.py` using as arguments the original image (this step uses `codes/raster_functions.py`)
+4. In Qgis or using `gald_polygonize` convert the ranks matrix to vector (.shp).
+5. Run `codes/luts_step2_ranks2luts.py` using the hillslopes created by `codes/process_dem.sh` and the rnaks vector as arguments. 
 
-The last step will produce a **npz** file indicating the cells that belong to each hillslope and the percentage of area shaed by each. The npz file is used to create the binary files for the model using the following code 
+The last step will produce a **npy** file indicating the cells that belong to each hillslope and the percentage of area shared by each. The **npy** file is used to create the binary files for the model using the following code. 
 
 - [ ] codes/luts_step3_forcing2bin.py
 
@@ -39,14 +38,20 @@ The testbed and examples of its use can be found in the following notebook file:
 
 - [ ] notebooks/hlm_luts.ipynb
 
-Note: I worked steps 1 through 4 in a local computer since IDAS does not count with GDAL.
+_Note: I worked steps 1 through 4 on a local computer since IDAS does not count with GDAL._
 
 ## Testing HLM
 
-After generating the required files, we test HLM using the new network, the files for the test can be found at:
+After generating the required files, we test HLM using the new network. the files for the test can be found at:
 - hlm_files/
 
 The codes to set up the required files such as globals (**gbl**) and run files are at:
-- [ ] codes/hlm_gen_global.py
-- [ ] codes/hlm_gen_run.py
-- [ ] codes/hlm_process_dats.py
+- [ ] codes/hlm_setup_project.py
+- [ ] codes/dats2parquet.py
+
+When run, `hlm_setup_project.py` generates a folder with the project name, the folder contains the following sub-folders:
+- globals: contains the gbl file of the run.
+- dats: place to store the model outputs.
+- states: folder to store the .rec files at the end of each epoch.
+
+Additionally, the code generates a `run_file.sh` that executes the code.
